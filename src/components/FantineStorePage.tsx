@@ -3360,7 +3360,7 @@ export default function FantineStorePage({ onGoToLogin, onGoToLanding }: Fantine
                                 else window.location.href = `/${leftLink}`;
                               } else navigateTo('shop');
                             }}
-                            className="w-full relative rounded-xl sm:rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 group bg-slate-100 aspect-[16/8] sm:aspect-[16/7.5] cursor-pointer"
+                            className="w-full relative rounded-xl sm:rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 group bg-slate-100 aspect-square sm:aspect-[16/7.5] cursor-pointer"
                           >
                             <img 
                               src={leftImage} 
@@ -3368,7 +3368,7 @@ export default function FantineStorePage({ onGoToLogin, onGoToLanding }: Fantine
                               loading="eager"
                               fetchPriority="high"
                               decoding="async"
-                              className="w-full h-full object-cover object-center group-hover:scale-[1.01] transition-transform duration-500 cursor-pointer"
+                              className="w-full h-full object-contain sm:object-cover object-center group-hover:scale-[1.01] transition-transform duration-500 cursor-pointer"
                               onError={(e) => {
                                 e.currentTarget.onerror = null;
                                 e.currentTarget.src = '/placeholder-image.svg';
@@ -3425,7 +3425,7 @@ export default function FantineStorePage({ onGoToLogin, onGoToLanding }: Fantine
                                 else window.location.href = `/${rightLink}`;
                               } else navigateTo('shop');
                             }}
-                            className="w-full relative rounded-xl sm:rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 cursor-pointer group bg-slate-100 aspect-[16/8] sm:aspect-[16/7.5]"
+                            className="w-full relative rounded-xl sm:rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 cursor-pointer group bg-slate-100 aspect-square sm:aspect-[16/7.5]"
                           >
                             <img 
                               src={rightImage} 
@@ -3433,7 +3433,7 @@ export default function FantineStorePage({ onGoToLogin, onGoToLanding }: Fantine
                               loading="eager"
                               fetchPriority="high"
                               decoding="async"
-                              className="w-full h-full object-cover object-center group-hover:scale-[1.01] transition-transform duration-500"
+                              className="w-full h-full object-contain sm:object-cover object-center group-hover:scale-[1.01] transition-transform duration-500"
                               onError={(e) => {
                                 e.currentTarget.onerror = null;
                                 e.currentTarget.src = '/placeholder-image.svg';

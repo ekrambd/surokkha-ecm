@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { 
-  Users, LogOut, Menu, X, Check, ShoppingBag, ShoppingCart, ClipboardList, Package, LayoutDashboard, User, Code, Truck, CreditCard, Tag, Boxes, Store, Globe, Layout, Layers, Bell, Coins, Send, Sparkles, Eye, Bookmark, Camera, Zap, Volume2, VolumeX, RefreshCw, Shield, PlusCircle
+  Users, LogOut, Menu, X, Check, ShoppingBag, ShoppingCart, ClipboardList, Package, LayoutDashboard, User, Code, Truck, CreditCard, Tag, Boxes, Store, Globe, Layout, Layers, Bell, Coins, Send, Sparkles, Eye, Bookmark, Camera, Zap, Volume2, VolumeX, RefreshCw, Shield, PlusCircle, ExternalLink, Smartphone, Copy
 } from 'lucide-react';
 import { dbService, subscribeToOrders } from '../lib/dbService';
 import { playCuteAdminOrderTone, initAudioUnlock } from '../lib/soundUtils';
@@ -74,6 +74,7 @@ export default function AdminDashboard({ adminEmail, onLogout }: AdminDashboardP
   const [newOrderToast, setNewOrderToast] = useState<BookOrder | null>(null);
   const [isSoundEnabled, setIsSoundEnabled] = useState(true);
   const [isRefreshingOrders, setIsRefreshingOrders] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
   const knownOrderIds = useRef<Set<string>>(new Set());
   const isFirstLoad = useRef(true);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -520,6 +521,17 @@ export default function AdminDashboard({ adminEmail, onLogout }: AdminDashboardP
 
         {/* Footer info & Logout */}
         <div className="p-3 border-t border-slate-800 space-y-2">
+          {/* View Website Link */}
+          <a
+            href="/?store=1"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full inline-flex items-center justify-center px-3 py-2 bg-slate-800/80 hover:bg-slate-800 text-slate-300 text-xs font-semibold rounded-xl cursor-pointer transition-colors"
+          >
+            <ExternalLink className="h-3.5 w-3.5 mr-1.5 shrink-0 text-[#F7A800]" />
+            View Storefront
+          </a>
+
           <button
             onClick={onLogout}
             className="w-full inline-flex items-center justify-center px-3 py-2 bg-slate-800 hover:bg-red-950 hover:text-red-300 text-slate-300 text-xs font-semibold rounded-xl cursor-pointer transition-colors"
@@ -598,6 +610,16 @@ export default function AdminDashboard({ adminEmail, onLogout }: AdminDashboardP
               </nav>
 
               <div className="p-3 border-t border-slate-800 space-y-2">
+                <a
+                  href="/?store=1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center px-3 py-2 bg-slate-800/80 hover:bg-slate-800 text-slate-300 text-xs font-semibold rounded-xl cursor-pointer"
+                >
+                  <ExternalLink className="h-3.5 w-3.5 mr-1.5 shrink-0 text-[#F7A800]" />
+                  View Storefront
+                </a>
+
                 <button
                   onClick={onLogout}
                   className="w-full inline-flex items-center justify-center px-3 py-2 bg-slate-800 text-slate-300 text-xs font-semibold rounded-xl cursor-pointer"
@@ -646,6 +668,32 @@ export default function AdminDashboard({ adminEmail, onLogout }: AdminDashboardP
               <Volume2 className="h-4 w-4 text-teal-600 animate-pulse" />
               <span className="hidden md:inline">অর্ডার সাউন্ড টেস্ট</span>
               <span className="md:hidden">সাউন্ড</span>
+            </button>
+
+            {/* Quick Mobile Pinned Link / Direct URL Copier */}
+            <button
+              type="button"
+              onClick={() => {
+                const link = `${window.location.origin}/admin/dashboard`;
+                navigator.clipboard.writeText(link);
+                setCopiedLink(true);
+                setTimeout(() => setCopiedLink(false), 2500);
+              }}
+              title="মোবাইলে হোমস্ক্রিন পিন করতে লিঙ্ক কপি করুন"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold transition-all shadow-xs cursor-pointer active:scale-95"
+            >
+              {copiedLink ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-emerald-600 stroke-[3]" />
+                  <span className="text-emerald-700">লিঙ্ক কপি হয়েছে!</span>
+                </>
+              ) : (
+                <>
+                  <Smartphone className="h-3.5 w-3.5 text-amber-600" />
+                  <span className="hidden sm:inline">প্যানেল লিঙ্ক কপি</span>
+                  <span className="sm:hidden">লিঙ্ক</span>
+                </>
+              )}
             </button>
 
             {/* Manual Orders Refresh Button */}

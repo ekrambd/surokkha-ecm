@@ -841,28 +841,7 @@ export default function BookLandingPage({ onNavigateHome }: BookLandingPageProps
             </div>
           )}
 
-          {/* Heading: আপনার পছন্দের প্যাকেজ সিলেক্ট করে অর্ডার করুন above description */}
-          <div className="pt-4 max-w-5xl mx-auto px-2">
-            <div className="space-y-1 mb-3">
-              <p className="text-xs font-bold text-[#e0562e] flex items-center justify-center gap-2">
-                <span className="w-6 h-[1px] bg-[#e0562e]"></span>
-                <span>{colorSectionTag}</span>
-                <span className="w-6 h-[1px] bg-[#e0562e]"></span>
-              </p>
-              <h2 className="text-base sm:text-xl md:text-2xl font-black text-white px-2">
-                {colorSectionTitle}
-              </h2>
-            </div>
-          </div>
 
-          {/* Detailed Pitch Copy / Description below Grid Images (Exact same max-w-5xl width as 4 images) */}
-          {displayDesc && (
-            <div className="max-w-5xl mx-auto px-2">
-              <p className="text-sm sm:text-base md:text-lg text-[#e6ded5] leading-relaxed font-normal whitespace-pre-line text-center md:text-left bg-[#16120e] p-5 sm:p-7 md:p-8 rounded-2xl border border-[#2e261e] font-sans antialiased tracking-wide">
-                {displayDesc}
-              </p>
-            </div>
-          )}
         </section>
 
 
@@ -1305,6 +1284,31 @@ export default function BookLandingPage({ onNavigateHome }: BookLandingPageProps
           </div>
           </div>
         </section>
+
+        {/* ========================================================== */}
+        {/* 3. PRODUCT DESCRIPTION & HIGHLIGHTS (BELOW ORDER FORM)     */}
+        {/* ========================================================== */}
+        {displayDesc && (
+          <section className="space-y-4 pt-1 max-w-5xl mx-auto px-2">
+            <div className="text-center space-y-1 mb-3">
+              <p className="text-xs font-bold text-[#f5b842] flex items-center justify-center gap-2">
+                <span className="w-6 h-[1px] bg-[#f5b842]"></span>
+                <span>বিস্তারিত বিবরণ</span>
+                <span className="w-6 h-[1px] bg-[#f5b842]"></span>
+              </p>
+              <h2 className="text-lg sm:text-2xl font-black text-white tracking-tight">
+                প্রোডাক্ট সম্পর্কে জেনে নিন
+              </h2>
+            </div>
+            
+            <div className="bg-gradient-to-b from-[#18130e] to-[#130f0b] p-5 sm:p-7 md:p-8 rounded-2xl border border-[#b8863b]/30 shadow-2xl relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-[#f5b842]/5 rounded-full blur-2xl pointer-events-none"></div>
+              <p className="text-sm sm:text-base md:text-lg text-[#e6ded5] leading-relaxed font-normal whitespace-pre-line text-left font-sans antialiased tracking-wide relative z-10">
+                {displayDesc}
+              </p>
+            </div>
+          </section>
+        )}
 
         {/* Footer */}
         <footer className="border-t border-[#2e261e] py-6 text-center text-[11px] text-[#8f8274] space-y-1">

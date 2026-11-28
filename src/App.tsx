@@ -20,6 +20,8 @@ if (typeof window !== 'undefined') {
 }
 
 function DynamicFaviconSync({ ecomSettings }: { ecomSettings: any }) {
+  const location = useLocation();
+
   useEffect(() => {
     const rawFavicon = ecomSettings?.storeFavicon || ecomSettings?.favicon;
     const faviconUrl = rawFavicon && !rawFavicon.includes('placeholder') ? rawFavicon : '/favicon/favicon.ico';
@@ -30,7 +32,17 @@ function DynamicFaviconSync({ ecomSettings }: { ecomSettings: any }) {
       document.head.appendChild(link);
     }
     link.href = faviconUrl;
-  }, [ecomSettings?.storeFavicon, ecomSettings?.favicon]);
+
+    // Dynamically switch PWA Web Manifest when visiting /admin so "Add to Home screen" sets up the Staff Panel
+    let manifestLink: HTMLLinkElement | null = document.querySelector("link[rel='manifest']");
+    if (manifestLink) {
+      if (location.pathname.startsWith('/admin')) {
+        manifestLink.setAttribute('href', '/admin.webmanifest');
+      } else {
+        manifestLink.setAttribute('href', '/favicon/site.webmanifest');
+      }
+    }
+  }, [ecomSettings?.storeFavicon, ecomSettings?.favicon, location.pathname]);
 
   return null;
 }
@@ -160,10 +172,16 @@ function AppRoutes() {
         <main className="flex-1 w-full">
           <Routes>
             <Route path="/" element={
-              <FantineStorePage
-                onGoToLogin={() => navigate('/login')}
-                onGoToLanding={() => navigate('/book')}
-              />
+              // If an admin or moderator opens the app/shortcut with an active session, automatically bring them to their panel
+              // (unless they intentionally appended ?store=1 to browse the storefront)
+              adminEmail && !new URLSearchParams(location.search).has('store') ? (
+                <Navigate to="/admin/dashboard" replace />
+              ) : (
+                <FantineStorePage
+                  onGoToLogin={() => navigate('/login')}
+                  onGoToLanding={() => navigate('/book')}
+                />
+              )
             } />
             
             {/* Proper SEO setup: Core app sections continue rendering the app */}
